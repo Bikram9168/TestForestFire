@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FWI Prediction</title>
+  <style>
+    body { font-family: Arial; max-width: 420px; margin: 40px auto; }
+    input { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; }
+    button { width: 100%; padding: 10px; margin-top: 10px; }
+    .result { margin-top: 20px; font-size: 1.2em; color: green; }
+  </style>
+</head>
+<body>
+  <h1>FWI Prediction</h1>
+  <form action="{{ url_for('predict_datapoint') }}" method="post">
+    <input type="number" step="any" name="Temperature" placeholder="Temperature" required>
+    <input type="number" step="any" name="RH" placeholder="RH" required>
+    <input type="number" step="any" name="Ws" placeholder="Ws" required>
+    <input type="number" step="any" name="Rain" placeholder="Rain" required>
+    <input type="number" step="any" name="FFMC" placeholder="FFMC" required>
+    <input type="number" step="any" name="DMC" placeholder="DMC" required>
+    <input type="number" step="any" name="ISI" placeholder="ISI" required>
+    <input type="number" step="any" name="Classes" placeholder="Classes (0 = not fire, 1 = fire)" required>
+    <input type="number" step="any" name="Region" placeholder="Region (0 or 1)" required>
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if results is defined %}
+    <div class="result">Predicted FWI: {{ results }}</div>
+  {% endif %}
+</body>
+</html>
